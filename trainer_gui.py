@@ -7,6 +7,7 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from typing import List, Optional, Tuple
+import webbrowser
 
 from i18n import (
     LABEL_BY_LANG_CODE,
@@ -35,6 +36,7 @@ BACKUP_DIR = APP_DIR / "backups"
 MINIGAME_DLL = APP_DIR / "MinigameHelper.dll"
 MINIGAME_LOG = APP_DIR / "minigame_debug.log"
 TARGET_EXE = "NTR_Lesson.exe"
+GITHUB_HOMEPAGE = "https://github.com/55openoi"
 
 
 def _ensure_minigame_dll() -> Path:
@@ -588,11 +590,13 @@ class TrainerApp(tk.Tk):
 
         lang_col = ttk.Frame(header)
         lang_col.pack(side="right", anchor="n")
-        self.lang_lbl = ttk.Label(lang_col, font=("Microsoft YaHei UI", 9))
+        lang_row = ttk.Frame(lang_col)
+        lang_row.pack(anchor="e")
+        self.lang_lbl = ttk.Label(lang_row, font=("Microsoft YaHei UI", 9))
         self.lang_lbl.pack(side="left", padx=(0, 6))
         self.lang_var = tk.StringVar(value=LABEL_BY_LANG_CODE[self.tr.lang])
         self.lang_combo = ttk.Combobox(
-            lang_col,
+            lang_row,
             textvariable=self.lang_var,
             values=[label for _, label in LANG_OPTIONS],
             state="readonly",
@@ -600,6 +604,21 @@ class TrainerApp(tk.Tk):
         )
         self.lang_combo.pack(side="left")
         self.lang_combo.bind("<<ComboboxSelected>>", self.on_language_changed)
+
+        self.author_link_lbl = ttk.Label(
+            lang_col,
+            foreground="#1565c0",
+            cursor="hand2",
+            font=("Microsoft YaHei UI", 8, "underline"),
+        )
+        self.author_link_lbl.pack(anchor="e", pady=(4, 0))
+        self.author_link_lbl.bind("<Button-1>", self.open_author_homepage)
+        self.author_link_lbl.bind(
+            "<Enter>", lambda _e: self.author_link_lbl.config(foreground="#0d47a1")
+        )
+        self.author_link_lbl.bind(
+            "<Leave>", lambda _e: self.author_link_lbl.config(foreground="#1565c0")
+        )
 
         self.notebook = ttk.Notebook(self, padding=10)
         self.notebook.pack(fill="both", expand=True)
@@ -722,6 +741,9 @@ class TrainerApp(tk.Tk):
         self.btn_restore = ttk.Button(bottom, command=self.restore_selected_backup)
         self.btn_restore.pack(side="right")
 
+    def open_author_homepage(self, _event=None) -> None:
+        webbrowser.open_new_tab(GITHUB_HOMEPAGE)
+
     def on_language_changed(self, _event=None) -> None:
         code = LANG_CODE_BY_LABEL.get(self.lang_var.get(), "zh")
         self.set_language(code)
@@ -735,6 +757,7 @@ class TrainerApp(tk.Tk):
         self.title(self.tr.t("window_title"))
         self.header_title_lbl.config(text=self.tr.t("app_title"))
         self.ai_badge_lbl.config(text=self.tr.t("ai_badge"))
+        self.author_link_lbl.config(text=self.tr.t("author_home"))
         self.lang_lbl.config(text=self.tr.t("lang_label"))
 
         self.notebook.tab(self.tab_save, text=self.tr.t("tab_save"))

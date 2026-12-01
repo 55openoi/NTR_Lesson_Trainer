@@ -6,6 +6,7 @@ import struct
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 TRAINER_DIR = Path(__file__).resolve().parent.parent
 if str(TRAINER_DIR) not in sys.path:
@@ -188,6 +189,13 @@ class GuiTests(unittest.TestCase):
                 app.update()
                 self.assertEqual(app.tr.lang, code)
                 self.assertEqual(app.title(), TRANSLATIONS[code]["window_title"])
+                self.assertEqual(
+                    app.author_link_lbl.cget("text"),
+                    TRANSLATIONS[code]["author_home"],
+                )
+            with patch("trainer_gui.webbrowser.open_new_tab") as mock_open:
+                app.open_author_homepage()
+                mock_open.assert_called_once_with("https://github.com/55openoi")
         finally:
             app.destroy()
 
