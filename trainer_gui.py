@@ -128,7 +128,7 @@ class MemoryScannerPanel(ttk.Frame):
         self.btn_reset.pack(side="left", padx=3)
 
         self.scan_info_lbl = ttk.Label(
-            self.scan_box, foreground="#555555", wraplength=680
+            self.scan_box, foreground="#555555", wraplength=760
         )
         self.scan_info_lbl.pack(anchor="w", pady=(6, 4))
 
@@ -432,7 +432,7 @@ class MinigamePerfectPanel(ttk.Frame):
         self.info_box = ttk.LabelFrame(self, padding=10)
         self.info_box.pack(fill="x")
         self.info_body_lbl = ttk.Label(
-            self.info_box, justify="left", foreground="#333333", wraplength=690
+            self.info_box, justify="left", foreground="#333333", wraplength=760
         )
         self.info_body_lbl.pack(anchor="w")
 
@@ -554,8 +554,8 @@ class TrainerApp(tk.Tk):
     def __init__(self, lang: str = "zh"):
         super().__init__()
         self.tr = Translator(lang)
-        self.geometry("780x650")
-        self.minsize(740, 600)
+        self.geometry("850x670")
+        self.minsize(820, 620)
 
         self.save_dir: Path = DEFAULT_SAVE_DIR
         self.slots: List[SaveSlotInfo] = []
@@ -596,7 +596,7 @@ class TrainerApp(tk.Tk):
             textvariable=self.lang_var,
             values=[label for _, label in LANG_OPTIONS],
             state="readonly",
-            width=22,
+            width=27,
         )
         self.lang_combo.pack(side="left")
         self.lang_combo.bind("<<ComboboxSelected>>", self.on_language_changed)
@@ -649,7 +649,7 @@ class TrainerApp(tk.Tk):
 
     def _build_save_tab(self) -> None:
         self.save_tip_lbl = ttk.Label(
-            self.tab_save, foreground="#444444", justify="left", wraplength=710
+            self.tab_save, foreground="#444444", justify="left", wraplength=760
         )
         self.save_tip_lbl.pack(anchor="w", pady=(0, 8))
 

@@ -169,7 +169,7 @@ class GuiTests(unittest.TestCase):
 
     def test_translations_complete(self):
         zh_keys = set(TRANSLATIONS["zh"].keys())
-        for lang in ("en", "ja"):
+        for lang in ("zh_tw", "en", "ja", "ko", "ru", "de", "es"):
             self.assertEqual(
                 zh_keys,
                 set(TRANSLATIONS[lang].keys()),
@@ -183,7 +183,7 @@ class GuiTests(unittest.TestCase):
         try:
             app.update()
             self.assertTrue(app.winfo_exists())
-            for code in ("en", "ja", "zh"):
+            for code in ("zh_tw", "en", "ja", "ko", "ru", "de", "es", "zh"):
                 app.set_language(code)
                 app.update()
                 self.assertEqual(app.tr.lang, code)
