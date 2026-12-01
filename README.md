@@ -32,8 +32,9 @@
 ## 快速使用
 
 ### 方式一：直接下载免 Python 成品版（推荐普通玩家）
-1. 前往本仓库右侧 **[Releases](../../releases)** 页面，下载最新的 `NTR_Lesson_Trainer_v1.0.1_win64.zip`（或单独下载 `NTR_Lesson_Trainer.exe`）。
-2. 解压后双击 `NTR_Lesson_Trainer.exe` 运行即可，**无需安装 Python**（首次使用小游戏跳过/防卡死功能时会自动在同目录释放 `MinigameHelper.dll`）。
+1. 前往本仓库右侧 **[Releases](../../releases)** 页面，下载最新的 `NTR_Lesson_Trainer_<版本号>_win64.zip`（由 GitHub Actions 从公开源码自动构建，采用 `--onedir` 目录打包以降低杀软误报，附带 `SHA256SUMS.txt` 校验文件）。
+2. **完整解压**整个压缩包（不要只拖出 `.exe` 单独运行，需保留同目录的 `_internal` 文件夹），双击 `NTR_Lesson_Trainer.exe` 运行即可，**无需安装 Python**。
+3. **关于 Windows SmartScreen 拦截提示**：由于本开源工具未购买商业代码签名证书，首次运行可能弹出「Windows 已保护你的电脑 / 发布者未知」。点击 **「更多信息」→「仍要运行」** 即可（或右键 EXE「属性」勾选「解除锁定」）；如仍介意 EXE，推荐使用下方方式二直接运行源码。
 
 ### 方式二：从源码运行（需 Python 3.8+）
 1. 下载仓库源码，双击 `启动修改器.bat`（或运行 `python trainer_gui.py`）。

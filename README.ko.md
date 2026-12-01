@@ -24,7 +24,8 @@
 
 ## 사용 방법
 
-1. **[Releases](../../releases)** 에서 `NTR_Lesson_Trainer_v1.0.1_win64.zip`(또는 `NTR_Lesson_Trainer.exe`)을 다운로드해 압축을 풀고 `NTR_Lesson_Trainer.exe`를 실행합니다(**Python 설치 불필요**).
+1. **[Releases](../../releases)** 에서 최신 `NTR_Lesson_Trainer_<version>_win64.zip`을 다운로드합니다(GitHub Actions에서 공개 소스로 자동 빌드되며 오탐을 줄이기 위해 `--onedir` 폴더 패키지로 제공, `SHA256SUMS.txt` 포함). 압축을 **전체 폴더째로 풀고**(`_internal` 폴더 유지) `NTR_Lesson_Trainer.exe`를 실행하세요(**Python 설치 불필요**).
+   - **Windows SmartScreen 안내**: 유료 코드 서명 인증서가 없어 첫 실행 시 'Windows의 PC 보호' 경고가 뜰 수 있습니다. **추가 정보 → 실행**을 누르거나 아래 소스 실행 방식을 이용하세요.
 2. 소스에서 실행할 경우 `启动修改器.bat` 또는 `python trainer_gui.py`를 실행하세요(Python 3.8+).
 
 ## 면책 조항 및 이용 약관

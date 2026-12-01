@@ -556,8 +556,8 @@ class TrainerApp(tk.Tk):
     def __init__(self, lang: str = "zh"):
         super().__init__()
         self.tr = Translator(lang)
-        self.geometry("850x670")
-        self.minsize(820, 620)
+        self.geometry("860x700")
+        self.minsize(680, 540)
 
         self.save_dir: Path = DEFAULT_SAVE_DIR
         self.slots: List[SaveSlotInfo] = []
@@ -565,6 +565,7 @@ class TrainerApp(tk.Tk):
         self._build_ui()
         self.apply_language()
         self.refresh_saves()
+        self.bind("<Configure>", self._on_window_resize)
         self._poll_process()
 
     def _build_ui(self) -> None:
@@ -620,7 +621,40 @@ class TrainerApp(tk.Tk):
             "<Leave>", lambda _e: self.author_link_lbl.config(foreground="#1565c0")
         )
 
-        self.notebook = ttk.Notebook(self, padding=10)
+        # Prominent educational-use & AI-authorship banner (packed top before notebook)
+        banner_frame = tk.Frame(
+            self,
+            bg="#fff3cd",
+            highlightbackground="#f0c36d",
+            highlightthickness=1,
+            padx=10,
+            pady=6,
+        )
+        banner_frame.pack(side="top", fill="x", padx=12, pady=(4, 2))
+        self.footer_ai_lbl = tk.Label(
+            banner_frame,
+            bg="#fff3cd",
+            fg="#7a4f01",
+            font=("Microsoft YaHei UI", 9, "bold"),
+            justify="left",
+            anchor="w",
+            wraplength=800,
+        )
+        self.footer_ai_lbl.pack(fill="x", anchor="w")
+
+        # Pack footer bottom BEFORE expanding notebook so it never gets pushed off-screen
+        footer_frame = ttk.Frame(self, padding=(12, 0, 12, 8))
+        footer_frame.pack(side="bottom", fill="x")
+        self.footer_lbl = ttk.Label(
+            footer_frame,
+            foreground="#666666",
+            font=("Microsoft YaHei UI", 8),
+            justify="left",
+            wraplength=800,
+        )
+        self.footer_lbl.pack(anchor="w")
+
+        self.notebook = ttk.Notebook(self, padding=(10, 6, 10, 6))
         self.notebook.pack(fill="both", expand=True)
 
         self.tab_save = ttk.Frame(self.notebook, padding=10)
@@ -650,21 +684,6 @@ class TrainerApp(tk.Tk):
         self.notebook.add(self.minigame_panel, text="")
 
         self._build_save_tab()
-
-        footer_frame = ttk.Frame(self, padding=(12, 0, 12, 8))
-        footer_frame.pack(fill="x")
-        self.footer_lbl = ttk.Label(
-            footer_frame,
-            foreground="#666666",
-            font=("Microsoft YaHei UI", 8),
-        )
-        self.footer_lbl.pack(anchor="w")
-        self.footer_ai_lbl = ttk.Label(
-            footer_frame,
-            foreground="#666666",
-            font=("Microsoft YaHei UI", 8),
-        )
-        self.footer_ai_lbl.pack(anchor="w")
 
     def _build_save_tab(self) -> None:
         self.save_tip_lbl = ttk.Label(
@@ -740,6 +759,18 @@ class TrainerApp(tk.Tk):
         self.btn_open_dir.pack(side="left", padx=(6, 0))
         self.btn_restore = ttk.Button(bottom, command=self.restore_selected_backup)
         self.btn_restore.pack(side="right")
+
+    def _on_window_resize(self, event) -> None:
+        if event.widget is not self:
+            return
+        w = max(360, event.width - 56)
+        inner_w = max(320, event.width - 96)
+        self.footer_ai_lbl.config(wraplength=w)
+        self.footer_lbl.config(wraplength=w)
+        self.save_tip_lbl.config(wraplength=inner_w)
+        self.mem_gold_panel.scan_info_lbl.config(wraplength=inner_w)
+        self.mem_stamina_panel.scan_info_lbl.config(wraplength=inner_w)
+        self.minigame_panel.info_body_lbl.config(wraplength=inner_w)
 
     def open_author_homepage(self, _event=None) -> None:
         webbrowser.open_new_tab(GITHUB_HOMEPAGE)

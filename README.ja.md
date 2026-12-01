@@ -26,9 +26,10 @@
 
 ## 使い方
 
-### 方法 1：スタンドアロン EXE 版をダウンロード（推奨・Python 不要）
-1. **[Releases](../../releases)** ページから最新の `NTR_Lesson_Trainer_v1.0.1_win64.zip`（または `NTR_Lesson_Trainer.exe`）をダウンロードします。
-2. 展開後、`NTR_Lesson_Trainer.exe` をダブルクリックするだけで起動できます。
+### 方法 1：スタンドアロン版をダウンロード（推奨・Python 不要）
+1. **[Releases](../../releases)** ページから最新の `NTR_Lesson_Trainer_<version>_win64.zip` をダウンロードします（GitHub Actions により公開ソースから自動ビルドされ、誤検知低減のため `--onedir` 形式でパッケージ化、`SHA256SUMS.txt` 同梱）。
+2. **フォルダごとすべて展開**し（`_internal` フォルダを同階層に保持）、`NTR_Lesson_Trainer.exe` をダブルクリックして起動します。
+3. **Windows SmartScreen 警告について**：有料の商用コード署名証明書を使用していないため、初回起動時に「Windows によって PC が保護されました」と表示される場合があります。**「詳細情報」→「実行」** をクリックしてください（または方法 2 で Python ソースコードから直接実行できます）。
 
 ### 方法 2：ソースコードから実行（Python 3.8+ 必要）
 1. リポジトリをダウンロードし、`启动修改器.bat` をダブルクリック（または `python trainer_gui.py` を実行）します。

@@ -31,9 +31,10 @@ A lightweight, external trainer for **NTR_Lesson** (Windows 64-bit) that **does 
 
 ## Quick Start
 
-### Option 1: Download Standalone EXE (Recommended, No Python Required)
-1. Go to **[Releases](../../releases)** and download the latest `NTR_Lesson_Trainer_v1.0.1_win64.zip` (or `NTR_Lesson_Trainer.exe`).
-2. Extract and double-click `NTR_Lesson_Trainer.exe`—**no Python installation needed** (`MinigameHelper.dll` is included or auto-extracted alongside the EXE when needed).
+### Option 1: Download Standalone Build (Recommended, No Python Required)
+1. Go to **[Releases](../../releases)** and download the latest `NTR_Lesson_Trainer_<version>_win64.zip` (automatically built from public source via GitHub Actions using PyInstaller `--onedir` to reduce AV false positives, with `SHA256SUMS.txt`).
+2. **Extract the entire zip folder** (keep `_internal` next to `NTR_Lesson_Trainer.exe`) and double-click `NTR_Lesson_Trainer.exe`—**no Python installation needed**.
+3. **Windows SmartScreen Notice**: Because this open-source tool is not signed with a paid commercial certificate, Windows may show *"Windows protected your PC / Unknown publisher"* on first launch. Click **More info** -> **Run anyway** (or right-click Properties -> **Unblock**), or run directly from source using Option 2.
 
 ### Option 2: Run from Source (Python 3.8+)
 1. Download the repository and double-click `启动修改器.bat` (or run `python trainer_gui.py`).

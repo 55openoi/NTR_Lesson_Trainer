@@ -32,8 +32,9 @@
 ## 快速使用
 
 ### 方式一：下載免 Python 獨立版（推薦一般玩家）
-1. 前往右側 **[Releases](../../releases)** 頁面下載最新的 `NTR_Lesson_Trainer_v1.0.1_win64.zip`（或單獨下載 `NTR_Lesson_Trainer.exe`）。
-2. 解壓後直接雙擊 `NTR_Lesson_Trainer.exe` 即可執行。
+1. 前往右側 **[Releases](../../releases)** 頁面下載最新的 `NTR_Lesson_Trainer_<版本號>_win64.zip`（由 GitHub Actions 從公開原始碼自動建置，採用 `--onedir` 目錄打包以降低防毒軟體誤報，附帶 `SHA256SUMS.txt` 校驗檔）。
+2. **完整解壓**整個壓縮包（需保留同目錄的 `_internal` 資料夾），直接雙擊 `NTR_Lesson_Trainer.exe` 即可執行。
+3. **Windows SmartScreen 提示說明**：因未購買商業程式碼簽章憑證，首次執行可能出現「Windows 已保護您的電腦 / 未知的發行者」，點擊 **「詳細資訊」→「仍要執行」** 即可（或改用下方方式二直接以 Python 執行原始碼）。
 
 ### 方式二：從原始碼執行（需 Python 3.8+）
 1. 下載原始碼並雙擊 `启动修改器.bat`（或執行 `python trainer_gui.py`）。

@@ -22,7 +22,8 @@ Ein leichtgewichtiger, externer Trainer für **NTR_Lesson** (Windows 64-Bit), de
 
 ## Schnellstart
 
-1. Laden Sie unter **[Releases](../../releases)** die Datei `NTR_Lesson_Trainer_v1.0.1_win64.zip` (oder `NTR_Lesson_Trainer.exe`) herunter, entpacken Sie sie und starten Sie `NTR_Lesson_Trainer.exe` (**kein Python erforderlich**).
+1. Laden Sie unter **[Releases](../../releases)** `NTR_Lesson_Trainer_<version>_win64.zip` herunter (automatisch via GitHub Actions aus dem öffentlichen Quellcode als `--onedir`-Paket gebaut, inkl. `SHA256SUMS.txt`), **entpacken Sie den gesamten Ordner** (`_internal` behalten) und starten Sie `NTR_Lesson_Trainer.exe` (**kein Python erforderlich**).
+   - **Windows SmartScreen-Hinweis**: Ohne kostenpflichtiges Codesigning-Zertifikat zeigt Windows beim ersten Start ggf. *„Der Computer wurde durch Windows geschützt“*. Klicken Sie auf **Weitere Informationen → Trotzdem ausführen** oder starten Sie direkt aus dem Quellcode.
 2. Aus dem Quellcode: `启动修改器.bat` oder `python trainer_gui.py` (Python 3.8+).
 
 ## Haftungsausschluss & Nutzungsbedingungen

@@ -7,8 +7,9 @@ if not exist "MinigameHelper.dll" (
     exit /b 1
 )
 
-python -m PyInstaller --noconfirm --clean --onefile --windowed ^
+python -m PyInstaller --noconfirm --clean --onedir --windowed ^
     --name "NTR_Lesson_Trainer" ^
+    --version-file "version_info.txt" ^
     --add-data "MinigameHelper.dll;." ^
     "trainer_gui.py"
 
@@ -17,5 +18,9 @@ if %errorlevel% neq 0 (
     exit /b %errorlevel%
 )
 
-echo [Success] Built dist\NTR_Lesson_Trainer.exe
+copy /Y "MinigameHelper.dll" "dist\NTR_Lesson_Trainer\MinigameHelper.dll" >nul
+copy /Y "LICENSE" "dist\NTR_Lesson_Trainer\LICENSE" >nul
+for %%F in (README*.md) do copy /Y "%%F" "dist\NTR_Lesson_Trainer\%%F" >nul
+
+echo [Success] Built dist\NTR_Lesson_Trainer\NTR_Lesson_Trainer.exe
 endlocal

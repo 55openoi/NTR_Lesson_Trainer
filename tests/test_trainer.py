@@ -196,6 +196,9 @@ class GuiTests(unittest.TestCase):
             with patch("trainer_gui.webbrowser.open_new_tab") as mock_open:
                 app.open_author_homepage()
                 mock_open.assert_called_once_with("https://github.com/55openoi")
+            app.geometry("700x560")
+            app.update()
+            self.assertGreater(app.footer_ai_lbl.cget("wraplength"), 0)
         finally:
             app.destroy()
 
