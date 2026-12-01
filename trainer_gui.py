@@ -1,6 +1,8 @@
 import ctypes
 import os
 from pathlib import Path
+import shutil
+import sys
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
@@ -24,11 +26,27 @@ from save_editor import (
     restore_backup,
 )
 
-APP_DIR = Path(__file__).resolve().parent
+APP_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+)
 BACKUP_DIR = APP_DIR / "backups"
 MINIGAME_DLL = APP_DIR / "MinigameHelper.dll"
 MINIGAME_LOG = APP_DIR / "minigame_debug.log"
 TARGET_EXE = "NTR_Lesson.exe"
+
+
+def _ensure_minigame_dll() -> Path:
+    """Ensure MinigameHelper.dll exists in APP_DIR (extract from PyInstaller bundle if needed)."""
+    if MINIGAME_DLL.exists():
+        return MINIGAME_DLL
+    bundle_dir = getattr(sys, "_MEIPASS", None)
+    if bundle_dir:
+        bundled = Path(bundle_dir) / "MinigameHelper.dll"
+        if bundled.exists():
+            shutil.copy2(bundled, MINIGAME_DLL)
+    return MINIGAME_DLL
 
 
 def _enable_dpi_awareness() -> None:
@@ -496,15 +514,16 @@ class MinigamePerfectPanel(ttk.Frame):
         if not pid:
             messagebox.showwarning(self.tr.t("dlg_warn"), self.tr.t("err_no_process"))
             return
-        if not MINIGAME_DLL.exists():
+        dll_path = _ensure_minigame_dll()
+        if not dll_path.exists():
             messagebox.showerror(
                 self.tr.t("dlg_error"),
-                self.tr.t("err_missing_dll", path=MINIGAME_DLL),
+                self.tr.t("err_missing_dll", path=dll_path),
             )
             return
         try:
             ok = invoke_managed_method(
-                pid, MINIGAME_DLL, "NTRTrainer", "Loader", method
+                pid, dll_path, "NTRTrainer", "Loader", method
             )
         except Exception as exc:
             messagebox.showerror(self.tr.t("err_op_fail"), str(exc))

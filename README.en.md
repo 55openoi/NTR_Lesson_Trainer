@@ -31,10 +31,17 @@ A lightweight, external trainer for **NTR_Lesson** (Windows 64-bit) that **does 
 
 ## Quick Start
 
-1. Place this folder inside the game root directory (or anywhere on disk) and double-click `启动修改器.bat` (or run `python trainer_gui.py`).
-2. Use the language dropdown in the top-right corner to switch between **简体中文 / English / 日本語**.
-3. **Save Editor**: Save in-game and return to the title screen (or exit the game), modify money/stamina, then reload the save.
-4. **Live Memory / Minigame**: Launch `NTR_Lesson.exe` first, then scan or trigger actions from the corresponding tab. Run as Administrator if Windows denies process access.
+### Option 1: Download Standalone EXE (Recommended, No Python Required)
+1. Go to the **[Releases](../../releases)** page and download the latest `NTR_Lesson_Trainer_v1.0.0_win64.zip` (or `NTR_Lesson_Trainer.exe`).
+2. Extract and double-click `NTR_Lesson_Trainer.exe`—**no Python installation needed** (`MinigameHelper.dll` is included or auto-extracted alongside the EXE when needed).
+
+### Option 2: Run from Source (Python 3.8+)
+1. Download the repository and double-click `启动修改器.bat` (or run `python trainer_gui.py`).
+
+### Usage Notes
+1. Use the language dropdown in the top-right corner to switch between **简体中文 / English / 日本語**.
+2. **Save Editor**: Save in-game and return to the title screen (or exit the game), modify money/stamina, then reload the save.
+3. **Live Memory / Minigame**: Launch `NTR_Lesson.exe` first, then scan or trigger actions from the corresponding tab. Run as Administrator if Windows denies process access.
 
 ## Building `MinigameHelper.dll` from Source
 
