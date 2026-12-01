@@ -1,0 +1,3 @@
+# Pure Python standard library (tkinter, ctypes, json, struct, threading)
+# No third-party runtime packages required.
+# Python >= 3.8 on Windows (64-bit) is required.

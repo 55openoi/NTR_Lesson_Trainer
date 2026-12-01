@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime backups and logs (keep personal save data out of Git)
+backups/
+*.bak
+*.log
+minigame_debug.log
+
+# Packaging / build artifacts
+build/
+dist/
+*.spec
+.pytest_cache/
